@@ -74,7 +74,6 @@
    21. The settings definition, written last in the file; 22 to 26 sit
        just above it. The Style Settings plugin reads it.
    22. Lines, frames, paper and gold
-   23. Local LLM Hub
    24. Highlights: [!hl] callouts for source quotes
    25. Code blocks and inline code
    26. Formulas and images
@@ -98,8 +97,7 @@
    ============================================================ */
 .theme-light {
   /* ICONS: every interface icon (ribbon, sidebar tabs, file-tree
-     arrows, toolbar, menu, canvas and status-bar icons, Local LLM Hub
-     buttons). Callout icons keep their callout colour, and an active
+     arrows, toolbar, menu, canvas and status-bar icons). Callout icons keep their callout colour, and an active
      icon still turns red. */
   --vault-icon-colour: #042426;
 
@@ -1541,17 +1539,14 @@ body.entropic-docked-status-bar:not(.is-mobile) .status-bar {
 
 
 /* ---- one icon colour -----------------------------------------------
-   Icons Obsidian and the Local LLM Hub paint in "muted text" directly
+   Icons Obsidian paints in "muted text" directly
    instead of through the icon setting. Red states (active, warning,
    delete) are more specific and still win. */
 body :is(.menu-item-icon, .status-bar-item .svg-icon, .status-bar-item-icon,
          .canvas-card-menu .canvas-card-menu-button, .search-input-suggest-button,
          .document-search-button, .text-icon-button, .input-button,
          .file-embed-icon, .vertical-tab-nav-item-icon, .tree-item-icon,
-         .workspace-drawer-vault-switcher-icon, .workspace-tab-header-inner-icon,
-         .llm-hub-header-btn, .llm-hub-attachment-btn, .llm-hub-vault-tool-btn,
-         .llm-hub-send-btn, .llm-hub-mic-btn, .llm-hub-expand-input-btn,
-         .llm-hub-shrink-input-btn, .llm-hub-skill-icon, .llm-hub-skill-add-btn) {
+         .workspace-drawer-vault-switcher-icon, .workspace-tab-header-inner-icon) {
   color: var(--vault-icon-colour);
 }
 
@@ -1612,9 +1607,9 @@ body:not(.entropic-flat-paper)::after {
 body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.canvas-node-content *):not(:has(.metadata-properties:empty)) {
   border: 1px solid color-mix(in srgb, var(--vault-gold) 55%, var(--vault-bg));
   border-radius: 14px;
-  /* Extra room on the left: Obsidian draws the collapse arrow 22px to
-     the left of the "Properties" heading, which put it on the gold line. */
-  padding: 8px 14px 8px 30px;
+  /* The names start where the text of a callout starts. The arrow stands
+     after the heading (below), so nothing needs room on the left. */
+  padding: 8px 14px 8px 18px;
   /* Obsidian pulls this box 4px left so its text meets the note's edge.
      With a frame it is the FRAME that has to meet it, like every callout. */
   transform: none;
@@ -1633,6 +1628,96 @@ body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-previe
   --input-height: 26px;
   --metadata-input-padding: 2px 8px;
   --metadata-gap: 0px;
+}
+
+/* One grid for every kind of value. Text, numbers, dates,
+   lists, links and tags have the same left edge, the same weight and the
+   same 20px line in a 26px row, however many lines they take. What only
+   serves editing (the cross on each value, "Empty") shows on the row under
+   the pointer or the cursor; on a touch screen the crosses always show. */
+.markdown-source-view .metadata-container,
+.markdown-preview-view .metadata-container {
+  --metadata-input-padding: 3px 8px;
+  --metadata-label-width: 9.5em;
+  --metadata-property-box-shadow-hover: none;
+  --metadata-property-box-shadow-focus: none;
+  --metadata-property-background-hover: transparent;
+  --metadata-property-radius: 6px;
+  --icon-size: 15px;
+  --icon-stroke: 1.5px;
+  --icon-color: var(--text-muted);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value :is(input, .metadata-input-longtext, .metadata-link-inner, .date-input, .multi-select-pill, .multi-select-input, .mod-unknown) {
+  font-weight: var(--font-light, 300);
+  line-height: 20px;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value .multi-select-container {
+  padding: 3px 8px;
+  gap: 0 4px;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value .multi-select-pill {
+  height: auto;
+  min-height: 20px;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value .multi-select-pill-content {
+  line-height: 20px;
+}
+/* A warning sign stands at the end of its row, not on the value. */
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:has(> .metadata-property-warning-icon:not([style*="none"])) .metadata-property-value {
+  padding-inline-end: 24px;
+}
+/* Tags read like the other lists: their row already says what they are. */
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value[data-property-type="tags"] .multi-select-pill {
+  --pill-background: transparent;
+  --pill-background-hover: transparent;
+  --pill-border-width: 0;
+  --pill-padding-x: 0;
+  --pill-padding-y: 0;
+  --pill-decoration-hover: underline;
+  --pill-color-remove: var(--text-muted);
+}
+/* The row being edited: one wash across the whole row. */
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:focus-within {
+  --metadata-label-background: transparent;
+  --metadata-label-background-active: transparent;
+  --metadata-input-background: transparent;
+  --metadata-input-background-active: transparent;
+  --background-modifier-form-field: transparent;
+  background-color: var(--vault-wash);
+}
+/* A value of an unexpected kind keeps its warning sign; the text is quiet. */
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value .mod-unknown {
+  color: var(--text-muted);
+}
+@media (hover: hover) {
+  :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:not(:hover, :focus-within) .multi-select-pill-remove-button {
+    opacity: 0;
+  }
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:not(:hover, :focus-within) {
+  --input-placeholder-color: transparent;
+}
+/* The heading and "Add property" belong to the frame, not to the note. */
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-properties-title {
+  font-size: var(--metadata-label-font-size);
+  font-weight: var(--font-normal);
+  color: var(--text-muted);
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-properties-heading .collapse-indicator {
+  inset-inline: auto -24px;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-add-button {
+  padding-inline-start: 4px;
+  gap: 8px;
+  font-weight: var(--font-light, 300);
+  color: var(--text-muted);
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-add-button:hover {
+  color: var(--text-normal);
 }
 
 
@@ -1672,182 +1757,6 @@ body:not(.entropic-plain-canvas-groups) .canvas-node-group:not(.is-themed) .canv
 
 
 /* ============================================================
-   23. LOCAL LLM HUB
-   For the community plugin of that name; without it, nothing here does
-   anything. The plugin draws almost everything from Obsidian's own colour
-   settings, so sections 13 and 22 already re-colour most of it. What
-   is left is its own furniture, brought into the theme's grammar:
-   - your messages: a faint red wash with a red hairline, like a tag,
-     instead of a solid red block (red is emphasis, and a whole chat
-     of solid red blocks is all emphasis and none);
-   - replies: a sheet of paper framed in the ink line;
-   - the input: framed in the ink line, glowing teal when you type.
-   Prefixed with "body" so it outranks the plugin's own stylesheet
-   whatever order the two load in. Delete this section for the
-   plugin's stock look.
-   ============================================================ */
-body .llm-hub-message {
-  border-radius: 12px;
-  padding: 10px 14px;
-  border: var(--vault-outline-width) solid var(--vault-line);
-}
-body .llm-hub-message-user {
-  background: color-mix(in srgb, var(--vault-accent) 6%, var(--vault-bg));
-  border-color: color-mix(in srgb, var(--vault-accent) 26%, var(--vault-bg));
-  color: var(--vault-text-editor);
-  /* Undo the plugin's "links in white on red" now that the bubble is pale. */
-  --link-color: var(--vault-accent);
-  --link-color-hover: var(--vault-link-color-hover-notes);
-  --link-unresolved-color: inherit;
-  --link-external-color: var(--vault-accent);
-  --link-external-color-hover: var(--vault-link-color-hover-notes);
-  --text-on-accent: var(--vault-text-editor);
-}
-body .llm-hub-message-user .llm-hub-message-content a,
-body .llm-hub-message-user .llm-hub-message-content a:hover {
-  color: var(--vault-accent);
-}
-body .llm-hub-message-user :is(.llm-hub-message-role, .llm-hub-message-time, button) {
-  color: var(--text-muted);
-}
-body .llm-hub-message-assistant {
-  background: var(--background-primary-alt);
-  color: var(--vault-text-editor);
-}
-body .llm-hub-message-role {
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-body .llm-hub-chat-header,
-body .llm-hub-input-container {
-  border-color: var(--vault-line);
-}
-body .llm-hub-input-container {
-  background: var(--vault-bg);
-  padding: 10px 12px 12px;
-}
-body .llm-hub-input {
-  border: var(--vault-outline-width) solid var(--vault-line);
-  border-radius: 12px;
-  background: var(--vault-bg);
-  color: var(--vault-text-editor);
-  transition: border-color 140ms ease, box-shadow 140ms ease;
-}
-body .llm-hub-input:hover {
-  border-color: var(--vault-line-strong);
-}
-body .llm-hub-input:focus {
-  border-color: color-mix(in srgb, var(--vault-border-colour) 45%, var(--vault-bg));
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--vault-border-colour) calc(var(--vault-glow-opacity) * 60%), transparent),
-    0 0 18px var(--vault-glow);
-}
-body .llm-hub-empty-dashboard,
-body .llm-hub-history-panel {
-  background: rgba(var(--vault-accent-rgb), 0.05);
-  border-color: rgba(var(--vault-accent-rgb), 0.1);
-}
-body .llm-hub-empty-dashboard {
-  border-radius: 15px;
-}
-
-/* Tabs (Chat / RAG search / Workflow): a quiet segmented control instead of three grey boxes with a
-   line under them. */
-body .llm-hub-tab-bar {
-  gap: 2px;
-  margin: 8px 10px 4px;
-  padding: 3px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--background-modifier-hover);
-}
-body .llm-hub-tab {
-  height: 28px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  box-shadow: none;
-  font-weight: 400;
-}
-body .llm-hub-tab.active {
-  background: var(--vault-bg);
-  color: var(--text-normal);
-  box-shadow: 0 1px 2px rgba(var(--vault-depth-rgb), 0.08), 0 0 0 1px var(--vault-line);
-}
-
-/* Icon buttons (header, attach, vault tools, send): the plugin asks for
-   no background, but Obsidian's own button rule outranks it, which is
-   what drew every one of them as a filled box. */
-body :is(.llm-hub-header-btn, .llm-hub-attachment-btn, .llm-hub-vault-tool-btn,
-         .llm-hub-send-btn, .llm-hub-stop-btn, .llm-hub-mic-btn,
-         .llm-hub-expand-input-btn, .llm-hub-shrink-input-btn) {
-  background-color: transparent;
-  box-shadow: none;
-  border-radius: 8px;
-}
-body :is(.llm-hub-header-btn, .llm-hub-attachment-btn, .llm-hub-vault-tool-btn,
-         .llm-hub-send-btn, .llm-hub-mic-btn,
-         .llm-hub-expand-input-btn, .llm-hub-shrink-input-btn):hover {
-  background-color: var(--background-modifier-hover);
-}
-body .llm-hub-model-picker-trigger {
-  background: transparent;
-  box-shadow: none;
-  border: var(--vault-outline-width) solid var(--vault-line);
-  border-radius: 8px;
-}
-body .llm-hub-model-picker-trigger:hover {
-  border-color: var(--vault-line-strong);
-}
-body .llm-hub-skill-add-btn {
-  background: transparent;
-  box-shadow: none;
-  border-color: var(--vault-line-strong);
-}
-
-/* One line per region, not one per row: the header, the model row and
-   the two skill rows each drew their own rule, so the input area was
-   a stack of four lines. The single line along the top of the input
-   area is kept. */
-body .llm-hub-chat-header,
-body .llm-hub-model-selector,
-body .llm-hub-skill-selector {
-  border-bottom: 0;
-}
-
-/* Compact: smaller type and less empty space, so the chat itself gets
-   the room. Nothing is hidden. */
-body .llm-hub-chat-container { font-size: 12px; }
-body .llm-hub-tab-bar { margin: 6px 8px 2px; }
-body .llm-hub-tab { height: 24px; font-size: 12px; }
-body .llm-hub-chat-header { padding: 2px 8px; }
-body .llm-hub-messages { padding: 8px; }
-body .llm-hub-empty-state { padding: 8px 4px; }
-body .llm-hub-empty-hint { font-size: 11px; }
-body .llm-hub-empty-dashboard { margin-top: 8px; padding: 8px 10px; }
-body .llm-hub-empty-dashboard-heading { font-size: 12px; }
-body .llm-hub-empty-dashboard-description { margin-top: 4px; font-size: 11px; }
-body .llm-hub-empty-dashboard-actions { margin-top: 6px; }
-body .llm-hub-empty-dashboard-create { height: 24px; font-size: 11px; background-color: #ff00001a;}
-body .llm-hub-empty-tips { margin-top: 8px; gap: 4px; font-size: 11px; }
-body .llm-hub-message-content { font-size: 13px; }
-body .llm-hub-input { min-height: 34px; padding: 6px 10px; font-size: 13px; }
-/* The model row and the two skill/knowledge rows each keep their own
-   full-width line (not merged onto one row): the skill and knowledge
-   "+" buttons open a popup whose WIDTH the plugin's own script copies
-   from this row's width at the moment you click it, so a
-   narrower row would make an unreadable popup. Only the padding
-   is trimmed, never the width, of .llm-hub-model-selector and
-   .llm-hub-skill-selector. */
-body .llm-hub-input-container { padding: 6px 8px; }
-body .llm-hub-model-selector { padding: 2px 12px; }
-body .llm-hub-skill-selector { padding: 2px 12px; }
-body .llm-hub-model-picker-trigger { min-width: 0; }
-body .llm-hub-model-picker-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-
-/* ============================================================
    24. HIGHLIGHTS: [!hl] callouts for source quotes
    ============================================================
    All values are in 24.1 and 24.2. The most used ones also have a slider
@@ -1865,8 +1774,9 @@ body .llm-hub-model-picker-trigger span { overflow: hidden; text-overflow: ellip
    The colour of the left line, and nothing else, shows the state:
 
        grey             untagged       not yet placed in the vault
-       idea/red/green   PDF++ colour   captured from a PDF, not yet placed
-       accent           [[tagged]]     connected
+       idea/red/green   PDF colour     captured from a PDF; stays when a
+                                       concept is added
+       accent           [[tagged]]     a quote without a colour, connected
        gold             #spaced        in your spaced repetition
 
    The PDF colour comes from the callout's metadata: `[!hl|idea]`,
@@ -1874,8 +1784,9 @@ body .llm-hub-model-picker-trigger span { overflow: hidden; text-overflow: ellip
    you with a copy template such as
        > [!hl{{color ? "|"+color : ""}}] `p {{pageLabel}}` {{linkWithDisplay}}
        > {{text}}
-   It is the lowest state: tagging or spacing a highlight overrides it,
-   since those are later steps than capture.
+   It stays when a concept is linked, because the mark in the PDF has
+   the same colour: only a quote without one turns to the accent.
+   #spaced overrides both.
 
    `#spaced` can stand anywhere in the card.
 
@@ -2057,8 +1968,8 @@ body [data-callout="hl"] {
 }
 
 /* ---- 24.4 States ----------------------------------------------------
-   Later rules win, so the order is the order of progress: PDF++ colour,
-   then tagged, then #spaced. To add a state, append it and wrap its
+   Later rules win: PDF colour, then tagged (only without a colour), then
+   #spaced. To add a state, append it and wrap its
    condition in :where() too, or it jumps the queue. */
 body [data-callout="hl"]:where([data-callout-metadata="idea"]) {
   border-left-color: var(--hl-rule-idea);
@@ -2072,7 +1983,7 @@ body [data-callout="hl"]:where([data-callout-metadata="concept"]) {
   border-left-color: var(--hl-rule-concept);
 }
 
-body [data-callout="hl"]:where(:has(.callout-title a.internal-link:not([data-href*=".pdf"]):not([href*=".pdf"]))) {
+body [data-callout="hl"]:where(:not([data-callout-metadata]:not([data-callout-metadata=""]))):where(:has(.callout-title a.internal-link:not([data-href*=".pdf"]):not([href*=".pdf"]))) {
   border-left-color: var(--hl-rule-tagged);
 }
 
@@ -2172,6 +2083,23 @@ body [data-callout="hl"] .callout-content {
 body [data-callout="hl"] .callout-content > :last-child,
 body [data-callout="hl"] .callout-content > :last-child > :last-child {
   margin-bottom: 0;
+}
+
+/* a passage kept as a picture: its white becomes the paper, not a box. Live
+   Preview isolates each card (contain: paint), so the picture has nothing
+   behind it to mix with; its frame brings the paper colour. As a block, or
+   the colour covers only one line of text. */
+.theme-light [data-callout="hl"] .callout-content .image-embed {
+  display: inline-block;
+  background-color: var(--background-primary);
+}
+
+.theme-light [data-callout="hl"] .callout-content img {
+  mix-blend-mode: multiply;
+}
+
+.theme-dark [data-callout="hl"] .callout-content img {
+  filter: brightness(0.84);
 }
 
 /* ---- 24.7 Alignment ------------------------------------------------- */
@@ -3188,7 +3116,7 @@ settings:
 
   - id: entropic-plain-properties
     title: Plain Properties box
-    description: "Turn off the gold double rim around Properties at the top of a note."
+    description: "Turn off the gold line around Properties at the top of a note."
     type: class-toggle
     default: false
 
