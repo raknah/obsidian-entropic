@@ -1633,8 +1633,8 @@ body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-previe
 /* One grid for every kind of value. Text, numbers, dates,
    lists, links and tags have the same left edge, the same weight and the
    same 20px line in a 26px row, however many lines they take. What only
-   serves editing (the cross on each value, "Empty") shows on the row under
-   the pointer or the cursor; on a touch screen the crosses always show. */
+   serves editing (the cross on each value but a tag, "Empty") shows on the
+   row under the pointer or the cursor; on a touch screen the crosses always show. */
 .markdown-source-view .metadata-container,
 .markdown-preview-view .metadata-container {
   --metadata-input-padding: 3px 8px;
@@ -1670,15 +1670,23 @@ body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-previe
 :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:has(> .metadata-property-warning-icon:not([style*="none"])) .metadata-property-value {
   padding-inline-end: 24px;
 }
-/* Tags read like the other lists: their row already says what they are. */
+/* Tags keep their pill, on the same grid: the pill reaches out to the left
+   so that its text starts where every other value does, and it is as high
+   as a line, so its row is no higher. */
 :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value[data-property-type="tags"] .multi-select-pill {
-  --pill-background: transparent;
-  --pill-background-hover: transparent;
-  --pill-border-width: 0;
-  --pill-padding-x: 0;
+  --pill-padding-x: 7px;
   --pill-padding-y: 0;
-  --pill-decoration-hover: underline;
   --pill-color-remove: var(--text-muted);
+  box-sizing: border-box;
+  height: auto;
+  min-height: 20px;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value[data-property-type="tags"] .multi-select-pill-content {
+  line-height: 18px;
+}
+:is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property-value[data-property-type="tags"] .multi-select-container:has(> .multi-select-pill) {
+  padding-inline-start: calc(8px - 7px - var(--tag-border-width));
+  gap: 4px;
 }
 /* The row being edited: one wash across the whole row. */
 :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:focus-within {
@@ -1694,7 +1702,7 @@ body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-previe
   color: var(--text-muted);
 }
 @media (hover: hover) {
-  :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:not(:hover, :focus-within) .multi-select-pill-remove-button {
+  :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-property:not(:hover, :focus-within) .metadata-property-value:not([data-property-type="tags"]) .multi-select-pill-remove-button {
     opacity: 0;
   }
 }

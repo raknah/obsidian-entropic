@@ -12,7 +12,7 @@ A theme for [Obsidian](https://obsidian.md) that looks like paper, ink and a red
 - **Paper.** A warm page with a fine grain. The grain can be turned down or off.
 - **One left edge.** The icon and the text of a callout, and the text of a highlight, stand on the same line.
 - **Callout titles you can read.** In light mode the words are a step darker than the callout's colour. The icon, fill and outline keep the exact colour.
-- **Quiet properties.** Every kind of value stands on one grid with the same weight. The buttons for editing show on the row you are on.
+- **Quiet properties.** Every kind of value stands on one grid with the same weight. Tags keep their pill. The buttons for editing show on the row you are on.
 - **Code and formulas.** A code palette for each mode, bold inline code, larger formulas.
 
 ![Formulas, a table and code, in light and in dark](images/code.jpg)
