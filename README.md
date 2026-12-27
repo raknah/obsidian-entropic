@@ -8,6 +8,8 @@ A theme for [Obsidian](https://obsidian.md) that looks like paper, ink and a red
 
 ## What it does
 
+![A note about the Hodgkin-Huxley model scrolls past, and one box is opened](images/notes.gif)
+
 - **Each colour has one job.** Red marks what you can follow and where you are. Ink draws everything that only holds the page together, such as list numbers, folder lines and tables. Gold frames.
 - **Paper.** A warm page with a fine grain. The grain can be turned down or off.
 - **One left edge.** The icon and the text of a callout, and the text of a highlight, stand on the same line.
