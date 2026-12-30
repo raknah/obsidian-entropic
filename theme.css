@@ -71,12 +71,13 @@
    19. Note content details (quotes, callouts, tags, headings)
    19.5. Tables
    20. Canvas cards
-   21. The settings definition, written last in the file; 22 to 26 sit
+   21. The settings definition, written last in the file; 22 to 27 sit
        just above it. The Style Settings plugin reads it.
    22. Lines, frames, paper and gold
    24. Highlights: [!hl] callouts for source quotes
-   25. Code blocks and inline code
-   26. Formulas and images
+   25. Lists of linked headings
+   26. Code blocks and inline code
+   27. Formulas and images
 
    Obsidian's own variable names:
    https://docs.obsidian.md/Reference/CSS+variables/CSS+variables
@@ -2037,7 +2038,7 @@ body [data-callout="hl"] .callout-title code {
   background: none;
   padding: 0;
   letter-spacing: var(--hl-meta-tracking);
-  --vault-inline-code-weight: var(--hl-locator-weight);  /* section 25 sets the weight with !important, from this */
+  --vault-inline-code-weight: var(--hl-locator-weight);  /* section 26 sets the weight with !important, from this */
   color: var(--hl-meta-color);
 }
 
@@ -2120,7 +2121,32 @@ body .cm-callout [data-callout="hl"] .cm-line {
 
 
 /* ============================================================
-   25. CODE BLOCKS AND INLINE CODE
+   25. LISTS OF LINKED HEADINGS
+   A heading that links to a note and has nothing under it is no section
+   but an entry in a list: the notes of a course, the chapters of a book.
+   Such a list is set like a page of contents: one left edge, rows the
+   size of the text, no underline, red only under the pointer; the
+   heading above it is the title of the group. A linked heading with text
+   under it stays a heading, unless it goes on in a list. Notes only,
+   never cards on a canvas. Off: "Plain lists of linked headings".
+
+   The rules are made by a script: one selector for editing and one for
+   reading, at each level.
+   ============================================================ */
+
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .is-live-preview :where(.HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)):not(.pdfr-file, :has(.pdfr-file)):is(:not(:has(+ :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), .is-collapsed)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1 + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1 + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1 + .HyperMD-empty-line + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + *), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)), .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + :is(.HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap))), .HyperMD-header-1:not(:has(:is(.cm-hmd-internal-link, .cm-link))):has(+ .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap))), .HyperMD-header-2:has(+ .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap))), .HyperMD-header-2:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + :is(.HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap)))):not(._._._._._._) { margin: 0; padding: .17em 0; border: 0; text-align: start; letter-spacing: 0; font-size: 1em; font-weight: 500; line-height: 1.5; --h1-size: 1em; --h2-size: 1em; --h3-size: 1em; --h4-size: 1em; --h5-size: 1em; --h6-size: 1em; --h1-weight: 500; --h2-weight: 500; --h3-weight: 500; --h4-weight: 500; --h5-weight: 500; --h6-weight: 500; --h1-line-height: 1.5; --h2-line-height: 1.5; --h3-line-height: 1.5; --h4-line-height: 1.5; --h5-line-height: 1.5; --h6-line-height: 1.5; --link-color: currentColor; --link-decoration: none; --link-decoration-hover: none; --link-external-color: currentColor; --link-external-decoration: none; --link-weight: inherit }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .is-live-preview :where(:is(.HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):has(:is(.cm-hmd-internal-link, .cm-link)):not(.pdfr-file, :has(.pdfr-file)):is(:not(:has(+ :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), .is-collapsed)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1 + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1 + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1 + .HyperMD-empty-line + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + *)):not(._._._._._._) { padding-inline-start: 1.7em; font-size: .94em; font-weight: 400; color: var(--text-muted); --h1-weight: 400; --h2-weight: 400; --h3-weight: 400; --h4-weight: 400; --h5-weight: 400; --h6-weight: 400; --h1-color: var(--text-muted); --h2-color: var(--text-muted); --h3-color: var(--text-muted); --h4-color: var(--text-muted); --h5-color: var(--text-muted); --h6-color: var(--text-muted) }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .is-live-preview :where(:is(.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):has(:is(.cm-hmd-internal-link, .cm-link)):not(.pdfr-file, :has(.pdfr-file)):is(:not(:has(+ :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), .is-collapsed)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1 + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1 + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1 + .HyperMD-empty-line + *, .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + *)):not(._._._._._._) { padding-inline-start: 3.4em }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .is-live-preview :where(.HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)), .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + :is(.HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap))), .HyperMD-header-1:not(:has(:is(.cm-hmd-internal-link, .cm-link))):has(+ .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap))), .HyperMD-header-2:has(+ .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + .HyperMD-header-1 :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + .HyperMD-header-1 + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap)))):not(._._._._._._) { padding: 1.4em 0 .35em; font-size: 1.2em; font-weight: 700; line-height: 1.35; --h1-weight: 700; --h2-weight: 700; --h3-weight: 700; --h4-weight: 700; --h5-weight: 700; --h6-weight: 700 }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .is-live-preview :where(.HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)), .HyperMD-header:has(:is(.cm-hmd-internal-link, .cm-link)) + .HyperMD-empty-line + .HyperMD-header-1:has(+ :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)), :is(.HyperMD-header-1, .HyperMD-header-2):has(+ :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link), + .HyperMD-empty-line + :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) :is(.cm-hmd-internal-link, .cm-link)):not(:has(+ :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap), + .HyperMD-empty-line + :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) + .HyperMD-empty-line + :not(.HyperMD-header, .HyperMD-empty-line, .HyperMD-hr, .hr, .cm-gap)))):not(._._._._._._) + .HyperMD-empty-line:not(.cm-active):has(+ .HyperMD-header) { font-size: 1px; line-height: 1px }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view :where([class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)):not(.pdfr-file, :has(.pdfr-file)):is(:not(:has(+ :not([class*="el-h"], .mod-footer, .mod-ui), .is-collapsed)), [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + *, [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + .el-h1 + *), [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + .el-h1:has(+ :is(.el-h2, .el-h3) :is(.internal-link, .external-link)), .el-h1:has(+ :is(.el-h2, .el-h3) :is(.internal-link, .external-link)):not(:has(+ :is(.el-h2, .el-h3) + :not([class*="el-h"], .mod-footer, .mod-ui))), .el-h1:not(:has(:is(.internal-link, .external-link))):has(+ .el-h1 :is(.internal-link, .external-link)):not(:has(+ .el-h1 + :not([class*="el-h"], .mod-footer, .mod-ui))), .el-h2:has(+ .el-h1 :is(.internal-link, .external-link)):not(:has(+ .el-h1 + :not([class*="el-h"], .mod-footer, .mod-ui))), .el-h2:has(+ :is(.el-h2, .el-h3) :is(.internal-link, .external-link)):not(:has(+ :is(.el-h2, .el-h3) + :not([class*="el-h"], .mod-footer, .mod-ui)))):not(._._._._._._) > :is(h1, h2, h3, h4, h5, h6) { margin: 0; padding: .17em 0; border: 0; text-align: start; letter-spacing: 0; font-size: 1em; font-weight: 500; line-height: 1.5; --h1-size: 1em; --h2-size: 1em; --h3-size: 1em; --h4-size: 1em; --h5-size: 1em; --h6-size: 1em; --h1-weight: 500; --h2-weight: 500; --h3-weight: 500; --h4-weight: 500; --h5-weight: 500; --h6-weight: 500; --h1-line-height: 1.5; --h2-line-height: 1.5; --h3-line-height: 1.5; --h4-line-height: 1.5; --h5-line-height: 1.5; --h6-line-height: 1.5; --link-color: currentColor; --link-decoration: none; --link-decoration-hover: none; --link-external-color: currentColor; --link-external-decoration: none; --link-weight: inherit }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view :where(:is(.el-h3, .el-h4, .el-h5, .el-h6):has(:is(.internal-link, .external-link)):not(.pdfr-file, :has(.pdfr-file)):is(:not(:has(+ :not([class*="el-h"], .mod-footer, .mod-ui), .is-collapsed)), [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + *, [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + .el-h1 + *)):not(._._._._._._) > :is(h1, h2, h3, h4, h5, h6) { padding-inline-start: 1.7em; font-size: .94em; font-weight: 400; color: var(--text-muted); --h1-weight: 400; --h2-weight: 400; --h3-weight: 400; --h4-weight: 400; --h5-weight: 400; --h6-weight: 400; --h1-color: var(--text-muted); --h2-color: var(--text-muted); --h3-color: var(--text-muted); --h4-color: var(--text-muted); --h5-color: var(--text-muted); --h6-color: var(--text-muted) }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view :where(:is(.el-h4, .el-h5, .el-h6):has(:is(.internal-link, .external-link)):not(.pdfr-file, :has(.pdfr-file)):is(:not(:has(+ :not([class*="el-h"], .mod-footer, .mod-ui), .is-collapsed)), [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + *, [class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + .el-h1 + *)):not(._._._._._._) > :is(h1, h2, h3, h4, h5, h6) { padding-inline-start: 3.4em }
+body:not(.entropic-plain-heading-lists) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view :where([class*="el-h"]:not(.el-hr):has(:is(.internal-link, .external-link)) + .el-h1:has(+ :is(.el-h2, .el-h3) :is(.internal-link, .external-link)), .el-h1:has(+ :is(.el-h2, .el-h3) :is(.internal-link, .external-link)):not(:has(+ :is(.el-h2, .el-h3) + :not([class*="el-h"], .mod-footer, .mod-ui))), .el-h1:not(:has(:is(.internal-link, .external-link))):has(+ .el-h1 :is(.internal-link, .external-link)):not(:has(+ .el-h1 + :not([class*="el-h"], .mod-footer, .mod-ui))), .el-h2:has(+ .el-h1 :is(.internal-link, .external-link)):not(:has(+ .el-h1 + :not([class*="el-h"], .mod-footer, .mod-ui)))):not(._._._._._._) > :is(h1, h2, h3, h4, h5, h6) { padding: 1.4em 0 .35em; font-size: 1.2em; font-weight: 700; line-height: 1.35; --h1-weight: 700; --h2-weight: 700; --h3-weight: 700; --h4-weight: 700; --h5-weight: 700; --h6-weight: 700 }
+
+
+/* ============================================================
+   26. CODE BLOCKS AND INLINE CODE
    ============================================================
    Obsidian has 13 colour slots for code (comment, string, keyword and so
    on), whatever the language. It colours code with one engine while you
@@ -2131,7 +2157,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
    ============================================================ */
 
 
-/* ---- 25.1 Spacing and weight ---- */
+/* ---- 26.1 Spacing and weight ---- */
 :root {
   --vault-code-line-height: 1.75;   /* space between lines of code */
   --vault-code-weight: 400;        /* boldness of code text */
@@ -2145,7 +2171,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 /* Inline code looks the same in notes and on canvas cards. */
 
 
-/* ---- 25.2 Light mode colours ---- */
+/* ---- 26.2 Light mode colours ---- */
 .theme-light {
   --vault-code-bg: #f4f1e8;   /* code block background — a touch darker than the note background, so it reads as its own box */
 
@@ -2163,7 +2189,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 }
 
 
-/* ---- 25.3 Dark mode colours ----
+/* ---- 26.3 Dark mode colours ----
    Re-picked for a near-black page, not inverted. Keywords, punctuation and
    operators reach a contrast of 4.5 to 1 on the block background. */
 .theme-dark {
@@ -2186,7 +2212,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 }
 
 
-/* ---- 25.4 Plugged into Obsidian's own names ---- */
+/* ---- 26.4 Plugged into Obsidian's own names ---- */
 .theme-light, .theme-dark {
   --code-background: var(--vault-code-bg);
   --code-normal: var(--vault-code-normal);
@@ -2203,7 +2229,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 }
 
 
-/* ---- 25.5 Layout ----
+/* ---- 26.5 Layout ----
    Obsidian has no settings for the line height, weight and padding of
    code, so they are set on the elements: once for reading, once for
    editing. Canvas cards are left out, because full width and extra
@@ -2237,7 +2263,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 .canvas-node-content .HyperMD-codeblock {
   font-weight: var(--vault-code-weight);
 }
-/* Inline code (`like this`) is bold everywhere, through its own --vault-inline-code-weight (25.1).
+/* Inline code (`like this`) is bold everywhere, through its own --vault-inline-code-weight (26.1).
 
    Reading view uses a real <code> element, which is also what sits
    inside a <pre> for block code, so block code has to be excluded or
@@ -2275,7 +2301,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 }
 
 
-/* ---- 25.6 Comments in italics ---- */
+/* ---- 26.6 Comments in italics ---- */
 .token.comment:not(.canvas-node-content *),
 .cm-comment:not(.canvas-node-content *) {
   font-style: italic;
@@ -2283,7 +2309,7 @@ body .cm-callout [data-callout="hl"] .cm-line {
 
 
 /* ============================================================
-   26. FORMULAS AND IMAGES
+   27. FORMULAS AND IMAGES
    In notes only: larger formulas, and images with round corners.
    ============================================================ */
 .math:not(.canvas-node-content *) {
@@ -2696,6 +2722,12 @@ settings:
   - id: entropic-left-align-h2
     title: Left-align H2 headings
     description: "Turn off centred H2s in notes. Canvas cards keep their own alignment either way."
+    type: class-toggle
+    default: false
+
+  - id: entropic-plain-heading-lists
+    title: Plain lists of linked headings
+    description: "Headings that only link to other notes keep the look of headings, instead of being set like a page of contents."
     type: class-toggle
     default: false
 
