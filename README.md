@@ -17,6 +17,11 @@ A theme for [Obsidian](https://obsidian.md) that looks like paper, ink and a red
 - **Quiet properties.** Every kind of value stands on one grid with the same weight. Tags keep their pill. The buttons for editing show on the row you are on.
 - **Lists of links as a page of contents.** Headings that only link to other notes, such as the notes of a course, are set as one quiet list. *Plain lists of linked headings* in Style Settings turns this off.
 - **On a phone** properties are plain rows without a frame, and rows in the side panels are tall enough for a finger. The size of the interface text has a slider of its own there. With [Theme Settings](https://github.com/raknah/obsidian-theme-settings), notes open with their properties folded to one line.
+
+![Two notes on an iPhone, each in light and in dark: the title, the tags and one line that says Properties, then the text](images/phone.webp)
+
+The pictures come from an iPhone simulator, where the buttons at the top and bottom of Obsidian are redrawn after the real ones.
+
 - **Code and formulas.** A code palette for each mode, bold inline code, larger formulas.
 
 ![Formulas, a table and code, in light and in dark](images/code.jpg)
