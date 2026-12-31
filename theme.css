@@ -71,14 +71,16 @@
    19. Note content details (quotes, callouts, tags, headings)
    19.5. Tables
    20. Canvas cards
-   21. The settings definition, written last in the file; 22 to 28 sit
+   21. The settings definition, written last in the file; 22 to 29 sit
        just above it. The Style Settings plugin reads it.
    22. Lines, frames, paper and gold
+   23. Links and the end of a note
    24. Highlights: [!hl] callouts for source quotes
    25. Lists of linked headings
    26. On a phone
    27. Code blocks and inline code
    28. Formulas and images
+   29. Palettes: other sets of colours, and how to add one
 
    Obsidian's own variable names:
    https://docs.obsidian.md/Reference/CSS+variables/CSS+variables
@@ -418,7 +420,9 @@
    which would quietly cut the link to the accent. Type a # code
    here if you do want to break that link on purpose.
    ============================================================ */
-:root {
+/* On body, not :root: the accent picked in the settings arrives on body,
+   and a var() written on :root would keep the shipped red. */
+body {
   --vault-link-color-notes: var(--vault-accent);
   --vault-link-color-hover-notes: color-mix(in srgb, var(--vault-accent) 70%, black);  /* accent, mixed with a bit of black for a hover "press" effect */
   --vault-link-color-invalid-notes: inherit;   /* broken links just use the normal text color, no special warning tint */
@@ -845,6 +849,7 @@ body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header-inner:hover {
   background-repeat: no-repeat;
   background-size: 2.5px 58%;
   background-position: 0 50%;
+  border-radius: 0 8px 8px 0;   /* straight on the side of the mark, so the mark is not bent */
 }
 /* Obsidian also outlines the row it last jumped to. On the open file
    that is a second frame round the same row; any other row keeps it. */
@@ -980,7 +985,7 @@ body:not(.entropic-plain-blockquotes) blockquote:not(.callout) {
    wash and no outline. Both sides are stated explicitly so neither
    depends on an Obsidian default staying put. */
 .callout {
-  background-color: color-mix(in srgb, var(--callout-color) calc(var(--vault-callout-bg-opacity) * 100%), transparent);
+  background-color: color-mix(in srgb, var(--callout-color) calc(var(--vault-callout-bg-opacity) * 100%), var(--vault-callout-ground, transparent));
   border: var(--vault-callout-outline-width) solid
           color-mix(in srgb, var(--callout-color) calc(var(--vault-callout-outline-opacity) * 100%), transparent);
 }
@@ -1776,6 +1781,148 @@ body:not(.entropic-plain-canvas-groups) .canvas-node-group:not(.is-themed) .canv
 
 
 /* ============================================================
+   23. LINKS AND THE END OF A NOTE
+   ============================================================
+   What is already in a note is the ground the next one grows from. Two
+   places show it, and neither says it:
+
+     links       a note that does not exist yet is not an error, so its
+                 link is the text itself with a quiet line under it; the
+                 accent runs through the line when you point at it.
+     a note's    the notes that lead here stand under it as an index.
+     end         They come with Obsidian's own "Backlinks in document"
+                 (Settings, Backlinks).
+
+   Canvas cards keep their links as they were. */
+
+/* ---- links ---------------------------------------------------------- */
+.workspace-leaf-content[data-type="markdown"] {
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-color: color-mix(in srgb, var(--vault-text-interface) 34%, transparent);
+}
+.workspace-leaf-content[data-type="markdown"] .markdown-rendered :is(.internal-link, .external-link),
+.workspace-leaf-content[data-type="markdown"] .cm-line :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+  text-decoration-color: color-mix(in srgb, currentColor 34%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.workspace-leaf-content[data-type="markdown"] .markdown-rendered .internal-link.is-unresolved,
+.workspace-leaf-content[data-type="markdown"] .cm-line .is-unresolved .cm-underline {
+  text-decoration-color: var(--link-unresolved-decoration-color);
+}
+/* The line that runs. In running text only: a linked heading, a property
+   and the title row of a highlight have a look of their own. */
+.workspace-leaf-content[data-type="markdown"] .markdown-rendered :is(p, li, td, th) .internal-link,
+.workspace-leaf-content[data-type="markdown"] .cm-line:not(.HyperMD-header) .cm-hmd-internal-link .cm-underline {
+  background: linear-gradient(var(--vault-accent), var(--vault-accent)) 0 calc(100% - 0.06em) / 0 1.5px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.workspace-leaf-content[data-type="markdown"] .markdown-rendered :is(p, li, td, th) .internal-link:is(:hover, :focus-visible),
+.workspace-leaf-content[data-type="markdown"] .cm-line:not(.HyperMD-header) .cm-hmd-internal-link .cm-underline:hover {
+  background-size: 100% 1.5px;
+}
+/* A note that is not there yet keeps the colour of the text. */
+.workspace-leaf-content[data-type="markdown"] .markdown-rendered .internal-link.is-unresolved:hover,
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .is-unresolved:hover,
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .is-unresolved .cm-underline:hover {
+  color: var(--vault-link-color-invalid-notes);
+}
+
+/* ---- the notes that lead here --------------------------------------- */
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks {
+  container: vault-index / inline-size;
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .backlink-pane > .tree-item-self {
+  margin-inline: 0 auto;
+  font-family: var(--font-interface);
+  padding-inline: 0;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .backlink-pane > .tree-item-self:hover {
+  color: var(--text-normal);
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-container {
+  padding: 14px 0 22px;
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-empty-state {
+  text-align: start;
+  padding: 0;
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--vault-text-interface) 10%, transparent);
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-file-title {
+  margin: 0;                      /* Literature Reader moves these names 8px out */
+  padding: 0;
+  font-family: var(--font-interface);
+  background: none;
+  font-weight: 600;
+  color: var(--text-normal);
+  transition: color 0.15s;
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result:hover .search-result-file-title {
+  color: var(--vault-accent);
+}
+/* The arrow that folds a note, and the number of places, wait for the pointer. */
+@media (hover: hover) {
+  .workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result:not(.is-collapsed, :hover, :focus-within, .has-focus) :is(.tree-item-icon, .tree-item-flair) {
+    opacity: 0;
+  }
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-file-matches {
+  margin: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-text);
+  font-size: var(--font-ui-medium);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--vault-text-interface) 80%, transparent);
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-file-match {
+  margin: 0;
+  padding: 0 28px 0 0;
+  border: none;                   /* and draws a line beside each passage */
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-file-match + .search-result-file-match {
+  padding-top: 8px;
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-file-match:hover {
+  background: none;
+  color: var(--text-normal);
+}
+.workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result-file-matched-text {
+  background: none;
+  color: var(--vault-accent);
+}
+@container vault-index (max-width: 520px) {
+  /* Room for the count beside Obsidian's own buttons. */
+  .workspace-leaf-content[data-type="markdown"] .embedded-backlinks .nav-buttons-container {
+    gap: 0;
+  }
+  .workspace-leaf-content[data-type="markdown"] .embedded-backlinks .nav-buttons-container .clickable-icon {
+    margin: 0;
+    padding-inline: 4px;
+  }
+  .workspace-leaf-content[data-type="markdown"] .embedded-backlinks .search-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-leaf-content[data-type="markdown"] :is(.internal-link, .cm-underline, .search-result-file-title) {
+    transition: none;
+  }
+}
+
+
+/* ============================================================
    24. HIGHLIGHTS: [!hl] callouts for source quotes
    ============================================================
    All values are in 24.1 and 24.2. The most used ones also have a slider
@@ -2336,6 +2483,91 @@ body.is-phone :is(.markdown-source-view, .markdown-preview-view) .metadata-conta
 }
 
 /* ============================================================
+   29. PALETTES
+   ============================================================
+   Ink is the theme's own palette: sections 0, 1, 11 and 12, untouched.
+   Any other palette states ten values for light and the same ten for
+   dark; the block called "every palette" below hands them on to the rest
+   of the file.
+
+   TO ADD ONE, three steps:
+     1. Copy the two Sienna blocks and change "sienna" in both to the new name.
+     2. Give the values. accent and ink are three plain numbers, because
+        they are also laid on thinly; the others are any CSS colour.
+     3. In the settings block at the end of the file, under
+        "id: entropic-palette", add a line with its label and its class.
+   State all ten in both modes, and check that the words can be read on
+   the page.
+
+   While a palette other than Ink is on, it wins over colours picked in the
+   settings (the class is written twice for that): those were chosen for
+   Ink's page. They come back with Ink. Callout colours, code colours and
+   the states of a highlight mean something, so they stay the same in all. */
+
+/* Sienna. Dark blue for the words, burnt orange for what can be
+   pressed. */
+body.entropic-palette-sienna.theme-light {
+  --palette-accent: 200, 66, 10;                /* links, where you are */
+  --palette-ink: 15, 34, 51;                    /* words, icons, lines, tables */
+  --palette-page: #fdfcf7;                      /* the page */
+  --palette-side: #fffefb;                      /* sidebars, tabs, menus */
+  --palette-frame: #a86a00;                     /* Properties box, canvas groups */
+  --palette-italic: #1f6284;                    /* italics on canvas cards */
+  --palette-box: rgba(15, 34, 51, 0.016);       /* the ground of highlights and callouts */
+  --palette-code: #f3f3ee;                      /* code blocks */
+  --palette-marker: #a1b7002a;                  /* ==marked== text */
+  --palette-shadow: 15, 34, 51;                 /* shadows */
+}
+body.entropic-palette-sienna.theme-dark {
+  --palette-accent: 255, 129, 69;
+  --palette-ink: 243, 239, 230;
+  --palette-page: #0a121b;
+  --palette-side: #0a121b;
+  --palette-frame: #efb545;
+  --palette-italic: #7fbbdb;
+  --palette-box: rgba(243, 239, 230, 0.014);
+  --palette-code: #1a222b;
+  --palette-marker: #a1b70059;
+  --palette-shadow: 0, 0, 0;
+}
+
+/* Every palette. Nothing to change here when one is added. */
+body[class*="entropic-palette-"][class*="entropic-palette-"]:is(.theme-light, .theme-dark) {
+  --vault-accent: rgb(var(--palette-accent));
+  --vault-accent-rgb: var(--palette-accent);
+  --vault-icon-colour: rgb(var(--palette-ink));
+  --vault-teal: rgb(var(--palette-ink));
+  --vault-border-colour: rgb(var(--palette-ink));
+  --vault-bg: var(--palette-page);
+  --vault-bg-secondary: var(--palette-side);
+  --vault-text-interface: rgb(var(--palette-ink));
+  --vault-text-editor: rgba(var(--palette-ink), 0.94);
+  --vault-bold-color-notes: rgb(var(--palette-ink));
+  --vault-italic-color-notes: rgba(var(--palette-ink), 0.78);
+  --vault-bold-color-canvas: rgb(var(--palette-accent));
+  --vault-italic-color-canvas: var(--palette-italic);
+  --vault-gold: var(--palette-frame);
+  --vault-highlight-bg: var(--palette-marker);
+  --vault-code-bg: var(--palette-code);
+  --vault-table-tint-rgb: var(--palette-ink);
+  --vault-depth-rgb: var(--palette-shadow);
+  --vault-callout-ground: var(--palette-box);
+  --callout-blend-mode: normal;                 /* Obsidian darkens a callout, which would undo a ground lighter than the page */
+  --link-external-color: var(--vault-accent);   /* these follow the accent of Obsidian's own Appearance page in Ink */
+  --link-external-color-hover: var(--vault-link-color-hover-notes);
+  --text-accent: var(--vault-accent);
+  --text-accent-hover: var(--vault-link-color-hover-notes);
+  --interactive-accent: var(--vault-accent);
+  --interactive-accent-hover: var(--vault-link-color-hover-notes);
+  --hl-surface: var(--palette-box);
+  --hl-groove: rgba(var(--palette-ink), 0.05);
+  --hl-groove-fade: rgba(var(--palette-ink), 0);
+  --hl-inset: inset 0 0 0 1px rgba(var(--palette-ink), 0.05);
+  --hl-rule-untagged: rgba(var(--palette-ink), 0.2);
+}
+
+
+/* ============================================================
    27. CODE BLOCKS AND INLINE CODE
    ============================================================
    Obsidian has 13 colour slots for code (comment, string, keyword and so
@@ -2551,6 +2783,17 @@ settings:
     title: Main colours
     type: heading
     level: 2
+
+  - id: entropic-palette
+    title: Palette
+    description: "Ink is the theme's own. Sienna has dark blue words and burnt orange links. The colours below belong to Ink: another palette brings its own."
+    type: class-select
+    default: entropic-ink
+    options:
+      - label: Ink
+        value: entropic-ink
+      - label: Sienna
+        value: entropic-palette-sienna
 
   - id: vault-accent
     title: Accent colour

@@ -15,6 +15,9 @@ A theme for [Obsidian](https://obsidian.md) that looks like paper, ink and a red
 - **One left edge.** The icon and the text of a callout, and the text of a highlight, stand on the same line.
 - **Callout titles you can read.** In light mode the words are a step darker than the callout's colour. The icon, fill and outline keep the exact colour.
 - **Quiet properties.** Every kind of value stands on one grid with the same weight. Tags keep their pill. The buttons for editing show on the row you are on.
+- **Links to notes you have not written yet** keep the colour of the text, with a quiet line under them. Point at any link and the accent runs along its line.
+- **The end of a note.** With Obsidian's *Backlinks in document* on, the notes that lead here stand below as a plain index: the name on the left, the passage on the right.
+- **Two palettes.** *Ink* is the theme's own. *Sienna* has dark blue words and burnt orange links. Choose under *Colour* in Style Settings.
 - **Lists of links as a page of contents.** Headings that only link to other notes, such as the notes of a course, are set as one quiet list. *Plain lists of linked headings* in Style Settings turns this off.
 - **On a phone** properties are plain rows without a frame, and rows in the side panels are tall enough for a finger. The size of the interface text has a slider of its own there. With [Theme Settings](https://github.com/raknah/obsidian-theme-settings), notes open with their properties folded to one line.
 
@@ -80,7 +83,7 @@ Name its colours *Idea*, *Important* and *Concept*.
 
 The theme works alone. With the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin you get over a hundred controls: colours, sizes, spacing, callouts, highlights, tables, canvas. [Theme Settings](https://github.com/raknah/obsidian-theme-settings) shows the same controls as pages instead of one long list.
 
-You can also edit `theme.css`. Every value has a name and a comment at the top of the file. An update replaces the file.
+You can also edit `theme.css`. Every value has a name and a comment at the top of the file, and section 29 says how to add a palette of your own: ten colours for light, ten for dark. An update replaces the file.
 
 ## Limits
 
