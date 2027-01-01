@@ -2,6 +2,8 @@
 
 A theme for [Obsidian](https://obsidian.md) that looks like paper, ink and a red pen. Light and dark.
 
+**[See it in use](https://raknah.github.io/entropic/theme.html)**: five real notes in this theme, in light and dark, and how it looks on a phone.
+
 ![The same note in light and in dark](images/notes.jpg)
 
 [What it does](#what-it-does) · [Install](#install) · [Highlights](#highlights) · [Change it](#change-it) · [Limits](#limits) · [Credits](#credits)
