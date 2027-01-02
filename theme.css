@@ -91,9 +91,8 @@
    0. QUICK KNOBS: the things you are most likely to change
    ============================================================
    Change a value, save, and Obsidian redraws at once. Each one also
-   has a control in Style Settings > Entropic > "Lines, frames and
-   paper" (a value set there wins over this file until you press its
-   reset arrow).
+   has a control in Style Settings > Entropic (a value set there wins
+   over this file until you press its reset arrow).
 
    Colours can be written any normal way: #042426, #042426e3, teal,
    rgb(4 36 38). Each colour has one line for light mode and one for
@@ -108,16 +107,15 @@
   /* INK: the teal of the note text, one step brighter so it still reads
      as teal when it is laid on thinly. It draws everything that is
      structure rather than a place to click: list numbers, folder and
-     indent lines, scrollbars, hover fills, selected text, tables.
+     indent lines, scrollbars, hover fills, selected text.
      Red is kept for links and for where you are. */
   --vault-teal: #0a4a50;
 
   /* BORDERS: every line in the interface. The panel dividers (between
      the sidebars and the editor, under the tab bar) use it at
      --vault-divider-strength; the faint outline around menus, buttons,
-     cards and fields uses it at --vault-line-opacity; the soft glow
-     round menus and dialogs uses it at --vault-glow-opacity. Default:
-     your note-text colour. */
+     cards and fields uses it at --vault-line-opacity. Default: your
+     note-text colour. */
   --vault-border-colour: #042426;
 }
 .theme-dark {
@@ -138,7 +136,7 @@
   /* How thick that outline is. 0.5px is a hairline on a Retina screen. */
   --vault-outline-width: 1.5px;
 
-  /* The soft glow around menus, dialogs and the chat box. 0 = none. */
+  /* The soft gold glow around menus and dialogs. 0 = none. */
   --vault-glow-opacity: 0.1;
 
   /* Paper grain over the whole window. 0 = none, 0.25 = strong. */
@@ -157,7 +155,7 @@
    1. ACCENT COLOR
    The single color used everywhere something is "active" or
    clickable: links, the line under the current tab, the mark beside
-   the open file, blockquote side-lines, bold on canvas cards. (List
+   the open file, blockquote side-lines, tags in notes. (List
    numbers, folder lines, scrollbars and hover fills use the ink instead,
    --vault-teal in section 0.) Change this one value and
    the whole vault's "personality color" changes with it.
@@ -252,12 +250,12 @@
      Opacity is 0 to 1, measured against the callout's own color — so
      there is no separate color to pick here, and every callout type
      keeps its own hue automatically. */
-  --vault-callout-bg-opacity: 0.05;             /* notes: no fill, outline only */
+  --vault-callout-bg-opacity: 0.05;             /* notes: a faint wash and a thin outline */
   --vault-callout-outline-width: 1.5px;
   --vault-callout-outline-opacity: 0.1;
 
-  --vault-callout-bg-opacity-canvas: 0.05;    /* canvas: Obsidian's stock 0.1 wash */
-  --vault-callout-outline-width-canvas: 3px; /* canvas: stock look has no border */
+  --vault-callout-bg-opacity-canvas: 0.05;    /* canvas: the same wash; Obsidian's own is 0.1 */
+  --vault-callout-outline-width-canvas: 3px; /* canvas: a thicker outline; Obsidian's own look has none */
   --vault-callout-outline-opacity-canvas: 0.2;
 }
 
@@ -361,13 +359,13 @@
   --vault-italic-color-canvas: #008b8b;    /* italic text color on canvas cards (this is "darkcyan") */
 
   /* Thickness of the connector lines between canvas cards. Multiplied by
-     Obsidian's own --zoom-multiplier at the point of use, so a line keeps
-     its apparent thickness as you zoom the canvas in and out instead of
-     getting hairline-thin when zoomed out. */
+     Obsidian's own --zoom-multiplier at the point of use, so a line thins
+     less than the cards do as you zoom out, instead of getting
+     hairline-thin. */
   --vault-canvas-edge-width: 4px;
 
-  /* The gold frame round a canvas group, kept at the same apparent
-     thickness at every zoom, like the lines above. */
+  /* The gold frame round a canvas group. It thins less than the cards do
+     as you zoom out, like the lines above. */
   --vault-group-border-width: 3px;
 }
 
@@ -443,10 +441,10 @@ body {
   --vault-text-interface: #042426;      /* base color for interface text (menus, sidebar) — not the "active" state */
   --vault-text-editor: #042426e3;       /* base color for the text inside your notes — a dark teal, slightly see-through */
 
-  /* Lines, frames and the glow: one colour, --vault-border-colour,
+  /* Panel dividers and outlines: one colour, --vault-border-colour,
      in section 0 at the top of the file. */
 
-  /* Gold, for framing only: the Properties box, canvas groups, rules. */
+  /* Gold, for framing only: the Properties box, canvas groups, the glow. */
   --vault-gold: #d29810;
 
   /* Bold text: same teal as the editor text, but pushed toward fully
@@ -981,8 +979,8 @@ body:not(.entropic-plain-blockquotes) blockquote:not(.callout) {
    callout types, without needing to know or duplicate anyone's exact
    RGB values here.
 
-   Notes get no fill and a thin outline; canvas cards get the stock
-   wash and no outline. Both sides are stated explicitly so neither
+   Notes and canvas cards get the same faint wash, and cards a thicker
+   outline. Both sides are stated explicitly so neither
    depends on an Obsidian default staying put. */
 .callout {
   background-color: color-mix(in srgb, var(--callout-color) calc(var(--vault-callout-bg-opacity) * 100%), var(--vault-callout-ground, transparent));
@@ -1316,9 +1314,8 @@ body:not(.entropic-left-align-h2) .HyperMD-header.HyperMD-header-2 {
   --h6-color: var(--vault-heading-color-canvas);
 }
 
-/* Hand callouts on canvas cards back the stock Obsidian look: a soft
-   wash of their own color, no outline. Notes keep the outline-only
-   treatment seeded in section 4.
+/* Callouts on canvas cards have a fill and an outline of their own, the
+   outline thicker than in notes, whose values are seeded in section 4.
 
    This works by re-pointing the three unsuffixed names at their -canvas
    twins. The values in section 4 arrive by inheritance from :root;
@@ -1420,10 +1417,10 @@ body .canvas-node-content .HyperMD-header.HyperMD-header-2 {
      cream    the page. It defines the space.
      red      emphasis: links, the active tab, tags.
      border   one colour (--vault-border-colour) for every line: the
-              panel dividers, the faint outline around menus, buttons,
-              cards and fields, and the soft glow round floating panels.
-     gold     framing for a few chosen things: the Properties box and
-              canvas groups.
+              panel dividers and the faint outline around menus,
+              buttons, cards and fields.
+     gold     framing for a few chosen things: the Properties box,
+              canvas groups and the soft glow round floating panels.
 
    Nothing here hides anything: ribbon icons, status bar items and
    sidebar tabs are still chosen the normal Obsidian way.
@@ -1503,6 +1500,12 @@ body .canvas-node-content .HyperMD-header.HyperMD-header-2 {
 
 
 /* ---- frames: everything that floats over the page ----------------- */
+/* "No glow": dialogs and the command palette take their shadow from
+   Obsidian's --shadow-l above, so the gold itself goes, and the depth
+   under it stays. */
+body.entropic-no-glow {
+  --vault-glow: transparent;
+}
 body:not(.entropic-no-glow) :is(
   .modal:not(.mod-settings),
   .prompt,
@@ -2149,7 +2152,7 @@ body [data-callout="hl"]:where([data-callout-metadata="concept"]) {
   border-left-color: var(--hl-rule-concept);
 }
 
-body [data-callout="hl"]:where(:not([data-callout-metadata]:not([data-callout-metadata=""]))):where(:has(.callout-title a.internal-link:not([data-href*=".pdf"]):not([href*=".pdf"]))) {
+body [data-callout="hl"]:where(:not([data-callout-metadata]:not([data-callout-metadata=""]))):where(:has(.callout-title a.internal-link:not([data-href*=".pdf"], [href*=".pdf"], [data-href*=".epub"], [href*=".epub"], [data-href*=".tape"], [href*=".tape"]))) {
   border-left-color: var(--hl-rule-tagged);
 }
 
@@ -2199,9 +2202,9 @@ body [data-callout="hl"] .callout-title code {
   color: var(--hl-meta-color);
 }
 
-/* separator, tagged highlights only (PDF++'s own jump-to-source link
-   doesn't count as a tag; same exclusion as in 24.4) */
-body [data-callout="hl"] .callout-title:has(a.internal-link:not([data-href*=".pdf"]):not([href*=".pdf"])) code::after {
+/* separator, tagged highlights only (the link back to a PDF, a book or a
+   recording doesn't count as a tag; same exclusion as in 24.4) */
+body [data-callout="hl"] .callout-title:has(a.internal-link:not([data-href*=".pdf"], [href*=".pdf"], [data-href*=".epub"], [href*=".epub"], [data-href*=".tape"], [href*=".tape"])) code::after {
   content: var(--hl-separator);
   margin-left: var(--hl-separator-space);
   font-family: var(--font-text);
@@ -2798,7 +2801,7 @@ settings:
 
   - id: vault-accent
     title: Accent colour
-    description: "Links, bold on canvases, quote lines, and the mark that shows where you are."
+    description: "Links, tags in notes, quote lines, and the mark that shows where you are. Bold on canvas cards has its own colour, under Canvas."
     type: variable-color
     format: hex
     opacity: false
@@ -2809,7 +2812,7 @@ settings:
 
   - id: vault-teal
     title: Ink
-    description: "Folder lines, list numbers, scrollbars, tables, selected text and the fill behind the open file."
+    description: "Folder lines, list numbers, scrollbars, selected text and the fill behind the open file."
     type: variable-themed-color
     format: hex
     opacity: false
@@ -2818,7 +2821,7 @@ settings:
 
   - id: vault-gold
     title: Gold
-    description: "Framing only: the Properties box and canvas groups."
+    description: "Framing only: the Properties box, canvas groups and the soft glow round menus and dialogs."
     type: variable-themed-color
     format: hex
     opacity: false
@@ -3192,7 +3195,7 @@ settings:
 
   - id: vault-group-border-width
     title: Group border thickness
-    description: "The gold frame round a canvas group. It looks equally thick at every zoom."
+    description: "The gold frame round a canvas group. As you zoom out, it thins less than the cards do."
     type: variable-number-slider
     default: 3
     min: 1
@@ -3208,7 +3211,7 @@ settings:
 
   - id: vault-canvas-edge-width
     title: Connector line thickness
-    description: "Thickness of the arrows between cards. Scales with canvas zoom. Arrowheads are drawn by Obsidian and stay their stock size."
+    description: "Thickness of the arrows between cards. As you zoom out, they thin less than the cards do. Arrowheads are drawn by Obsidian and stay their stock size."
     type: variable-number-slider
     default: 4
     min: 1
@@ -3507,7 +3510,7 @@ settings:
 
   - id: vault-callout-bg-opacity-canvas
     title: Callout fill strength
-    description: "0.1 is Obsidian's stock wash. Set to 0 to match the outline-only look used in notes."
+    description: "0.1 is Obsidian's stock wash. Set to 0 for an outline only."
     type: variable-number-slider
     default: 0.05
     min: 0
@@ -3932,7 +3935,7 @@ settings:
 
   - id: vault-tab-radius
     title: Tab corner rounding
-    description: "Only visible with pill tabs switched on, further down."
+    description: "Only visible with Pill tabs switched on."
     type: variable-number-slider
     default: 10
     min: 0
@@ -4030,7 +4033,7 @@ settings:
 
   - id: vault-border-colour
     title: Border colour
-    description: "Every line in the interface: panel dividers, outlines and the glow. The strengths below set how much of it shows."
+    description: "Every line in the interface: panel dividers and outlines. The strengths below set how much of it shows."
     type: variable-themed-color
     format: hex
     opacity: true
@@ -4076,7 +4079,7 @@ settings:
 
   - id: vault-glow-opacity
     title: Glow strength
-    description: "The soft halo around menus, dialogs, the command palette and the chat box. 0 = none."
+    description: "The soft gold halo around menus, dialogs, hover previews and the command palette. 0 = none."
     type: variable-number-slider
     default: 0.1
     min: 0
@@ -4085,7 +4088,7 @@ settings:
 
   - id: entropic-no-glow
     title: No glow
-    description: "Floating panels get Obsidian's plain shadow instead of the teal glow."
+    description: "Floating panels get a plain shadow instead of the gold glow."
     type: class-toggle
     default: false
 

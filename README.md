@@ -31,7 +31,7 @@ The pictures come from an iPhone simulator, where the buttons at the top and bot
 
 ![Formulas, a table and code, in light and in dark](images/code.jpg)
 
-- **Canvas.** Cards have their own type: large headings, red bold, thick arrows, and gold frames around groups that keep their width as you zoom.
+- **Canvas.** Cards have their own type: large headings, red bold, thick arrows, and gold frames around groups, which thin less than the cards do as you zoom out.
 
 ![A canvas, in light and in dark](images/canvas.jpg)
 
@@ -39,11 +39,10 @@ The pictures come from an iPhone simulator, where the buttons at the top and bot
 
 Needs Obsidian 1.13 or later.
 
-1. Download `theme.css` and `manifest.json` from the [latest release](../../releases/latest).
-2. Put them in `<your vault>/.obsidian/themes/Entropic/`.
-3. Choose **Entropic** in *Settings > Appearance > Themes*. If it is not in the list, restart Obsidian.
+1. In Obsidian, open *Settings > Appearance*. Beside *Themes*, press *Manage*.
+2. Search for **Entropic** and press *Install and use*.
 
-With [BRAT](https://github.com/TfTHacker/obsidian42-brat), use *Add beta theme* and this repository's address in place of steps 1 and 2.
+**By hand**: download `theme.css` and `manifest.json` from the [latest release](../../releases/latest) and put them in `<your vault>/.obsidian/themes/Entropic/`. The folder `.obsidian` may be hidden; in Finder on a Mac, press `Cmd+Shift+.` to see it. Choose **Entropic** in *Settings > Appearance > Themes*. If it is not in the list, restart Obsidian.
 
 The theme brings no fonts. The pictures here use Obsidian's own. Note text is set light (weight 300), which suits a serif: choose one in *Settings > Appearance > Font*.
 
@@ -70,7 +69,7 @@ The line on the left shows how far you have got with it:
 | Red | Linked to a concept | a `[[link]]` in the first line |
 | Gold | In your spaced repetition | `#spaced` anywhere in it |
 
-A later step wins over an earlier one. Leave an empty line above each highlight, or Obsidian joins it to the callout before it.
+Gold comes before the others, and a type before a link. Leave an empty line above each highlight, or Obsidian joins it to the callout before it.
 
 The [PDF++](https://github.com/RyotaUshio/obsidian-pdf-plus) plugin can write them for you, with this as a copy template:
 
@@ -89,7 +88,7 @@ You can also edit `theme.css`. Every value has a name and a comment at the top o
 
 ## Limits
 
-- Made and tested on a Mac, with Obsidian 1.16. On phones it has been tried on an iPhone simulator only. Not tested on Windows, Linux or tablets.
+- Made and tested on a Mac, with Obsidian 1.16. On phones it is used on one iPhone. Not tested on Windows, Linux, Android or tablets.
 - PDF export has not been checked.
 - Heading 2 is centred in notes. *Left-align H2 headings* in Style Settings changes that.
 
